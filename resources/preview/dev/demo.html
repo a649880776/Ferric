@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' data: http: https:; font-src 'self' file:; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; form-action 'none'; base-uri 'none'; manifest-src 'none';"
+    >
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="referrer" content="no-referrer">
+    <title>铁墨预览 · 开发测试</title>
+    <link rel="stylesheet" href="../preview.css">
+    <style>
+      :root {
+        --demo-gutter: clamp(20px, 4vw, 40px);
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      .demo-bar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 16px;
+        border-bottom: 1px solid var(--border-subtle);
+        background: var(--bg);
+      }
+
+      .demo-title {
+        margin-right: auto;
+        color: var(--fg-muted);
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        white-space: nowrap;
+      }
+
+      .demo-theme {
+        display: inline-flex;
+        gap: 4px;
+      }
+
+      .demo-button {
+        padding: 5px 10px;
+        border: 1px solid var(--border);
+        border-radius: 7px;
+        background: var(--surface-2);
+        color: var(--fg);
+        font-family: var(--font-sans);
+        font-size: 12.5px;
+        line-height: 1.35;
+        cursor: pointer;
+      }
+
+      .demo-button:hover:not(:disabled) {
+        background: var(--surface);
+      }
+
+      .demo-button[aria-pressed="true"] {
+        border-color: var(--accent);
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+
+      .demo-button:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+
+      .demo-button:focus-visible {
+        outline: 2px solid var(--focus);
+        outline-offset: 2px;
+      }
+
+      .demo-panel {
+        max-width: 48rem;
+        margin: 0 auto;
+        padding: 12px var(--demo-gutter) 0;
+      }
+
+      .demo-status {
+        min-height: 1.5em;
+        color: var(--fg-muted);
+        font-size: 12.5px;
+        line-height: 1.5;
+      }
+
+      .demo-checks {
+        margin: 8px 0 0;
+        padding: 10px 12px;
+        overflow-x: auto;
+        border: 1px solid var(--border-subtle);
+        border-radius: 8px;
+        background: var(--surface-2);
+        color: var(--fg-soft);
+        font-family: var(--font-mono);
+        font-size: 12px;
+        line-height: 1.55;
+        white-space: pre-wrap;
+      }
+
+      .demo-test-result {
+        margin-top: 8px;
+        padding: 8px 10px;
+        border: 1px solid var(--border-subtle);
+        border-radius: 7px;
+        font-size: 12.5px;
+        line-height: 1.5;
+      }
+
+      .demo-test-result.ok {
+        border-color: var(--accent);
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+
+      .demo-test-result.fail {
+        border-color: var(--danger-border);
+        background: var(--danger-bg);
+        color: var(--danger);
+      }
+
+      .demo-footer {
+        max-width: 48rem;
+        margin: 0 auto;
+        padding: 0 var(--demo-gutter) 48px;
+      }
+
+      .demo-footer details {
+        margin-top: 8px;
+        padding-top: 12px;
+        border-top: 1px solid var(--border-subtle);
+      }
+
+      .demo-footer summary {
+        color: var(--fg-muted);
+        font-size: 12.5px;
+        cursor: pointer;
+      }
+
+      #demo-log {
+        max-height: 280px;
+        margin: 8px 0 0;
+        padding: 10px 12px;
+        overflow: auto;
+        border: 1px solid var(--border-subtle);
+        border-radius: 8px;
+        background: var(--surface-2);
+        color: var(--fg-soft);
+        font-family: var(--font-mono);
+        font-size: 11.5px;
+        line-height: 1.55;
+        white-space: pre-wrap;
+      }
+
+      @media (max-width: 650px) {
+        .demo-title {
+          width: 100%;
+          margin-right: 0;
+          white-space: normal;
+        }
+      }
+
+      @media print {
+        .demo-bar,
+        .demo-panel,
+        .demo-footer {
+          display: none !important;
+        }
+      }
+    </style>
+    <!-- demo.js must run before preview.js so it can observe the ready message.
+         Both are deferred; no inline script is used. -->
+    <script src="demo.js" defer></script>
+    <script src="../preview.js" defer></script>
+  </head>
+  <body>
+    <header class="demo-bar">
+      <span class="demo-title">铁墨预览 · 前端 Demo（仅开发测试）</span>
+      <span class="demo-theme" role="group" aria-label="主题">
+        <button type="button" class="demo-button" data-set-theme="light" aria-pressed="true" disabled>浅色</button>
+        <button type="button" class="demo-button" data-set-theme="dark" aria-pressed="false" disabled>深色</button>
+      </span>
+      <button type="button" class="demo-button" id="demo-rerender" disabled>重新渲染</button>
+      <button type="button" class="demo-button" id="demo-check" disabled>检查当前渲染</button>
+      <button type="button" class="demo-button" id="demo-stale" disabled>陈旧渲染测试</button>
+      <button type="button" class="demo-button" id="demo-scroll" disabled>滚动到 50%</button>
+    </header>
+
+    <section class="demo-panel" aria-label="测试状态">
+      <div class="demo-status" id="demo-status" role="status" aria-live="polite">正在等待 preview.js 的 ready 消息…</div>
+      <pre class="demo-checks" id="demo-checks" hidden></pre>
+      <div class="demo-test-result" id="demo-test-result" role="status" aria-live="polite" hidden></div>
+    </section>
+
+    <main id="content" class="tiemo-content"></main>
+
+    <footer class="demo-footer">
+      <details>
+        <summary>预览 → 原生消息日志（<span id="demo-message-count">0</span>）</summary>
+        <pre id="demo-log"></pre>
+      </details>
+    </footer>
+
+    <!-- Representative sanitized Markdown-generated HTML. It is inert until
+         demo.js passes its innerHTML to window.tiemo.render(). -->
+    <template id="demo-payload">
+      <h1 id="demo-heading">铁墨预览测试</h1>
+      <p>
+        这是用于检查排版的中文与 <strong>English</strong> 混排文本，包含
+        <a href="https://example.com/tiemo-preview">外部链接</a>、
+        <a href="#demo-table">页内锚点</a>、<code>inline_code()</code>、行内代码
+        <code>$not_math$</code>，以及 <kbd>⌘</kbd> + <kbd>K</kbd> 和 <mark>高亮标记</mark>。
+      </p>
+
+      <blockquote>
+        <p>预览是只读的。外部链接点击交给原生侧，页内锚点仍然使用浏览器原生跳转。</p>
+      </blockquote>
+
+      <hr>
+
+      <h2 id="demo-list">列表与任务</h2>
+      <ul>
+        <li>普通无序列表项</li>
+        <li>包含 <a href="https://example.com/">链接</a> 的列表项</li>
+      </ul>
+      <ul class="contains-task-list">
+        <li class="task-list-item"><input type="checkbox" disabled checked> 已完成的预览项</li>
+        <li class="task-list-item"><input type="checkbox" disabled> 待验证的错误回退</li>
+      </ul>
+
+      <h2 id="demo-table">表格</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>能力</th>
+            <th>实现</th>
+            <th align="right">状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>代码高亮</td>
+            <td>本地 highlight.js</td>
+            <td align="right">已启用</td>
+          </tr>
+          <tr>
+            <td>数学公式</td>
+            <td>按需加载 KaTeX</td>
+            <td align="right">已启用</td>
+          </tr>
+          <tr>
+            <td>图表</td>
+            <td>按需加载 Mermaid</td>
+            <td align="right">已启用</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="demo-math">数学公式</h2>
+      <p>行内公式 <span>$E = mc^2$</span>，另一种写法 \(a^2 + b^2 = c^2\)。</p>
+      <p>块级公式：</p>
+      <p>$$ \int_0^1 x^2 \, dx = \frac{1}{3} $$</p>
+      <p>\[ \sum_{i=1}^{n} i = \frac{n(n+1)}{2} \]</p>
+      <p>
+        行内代码 <code>$x^2$</code> 以及下面代码块中的 <code>$5 and $10</code> 只是文本，
+        KaTeX 不应触碰任何 <code>pre</code> / <code>code</code> 内容。
+      </p>
+
+      <h2 id="demo-code">代码高亮</h2>
+      <pre><code class="language-rust">use std::collections::HashMap;
+
+fn main() {
+    let mut counts: HashMap&lt;&amp;str, i32&gt; = HashMap::new();
+    counts.insert("preview", 1);
+    println!("{:?}", counts);
+}</code></pre>
+      <pre><code class="language-typescript">interface PreviewPayload {
+  html: string;
+  theme: "light" | "dark";
+  requestId: number;
+}
+
+const label = (requestId: number): string =&gt; `preview #${requestId}`;
+const price = "$5 and $10"; // KaTeX must not touch this.</code></pre>
+      <pre><code class="language-toml"># 配置
+[package]
+name = "tiemo"
+version = "0.1.0"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }</code></pre>
+      <pre><code class="language-bash">#!/bin/bash
+set -euo pipefail
+printf 'rendered request %s\n' "$REQUEST_ID"</code></pre>
+      <pre><code class="language-json">{
+  "type": "rendered",
+  "requestId": 7,
+  "ok": true
+}</code></pre>
+      <pre><code class="language-yaml">theme: dark
+math:
+  trust: false</code></pre>
+      <pre><code class="language-sql">SELECT id, title FROM notes WHERE archived = 0 ORDER BY updated_at DESC;</code></pre>
+      <pre><code class="language-javascript">const message = { type: "rendered", requestId: 42 };
+const longLine = "The quick brown fox jumps over the lazy dog. ".repeat(20);
+window.webkit.messageHandlers.tiemo.postMessage(message);</code></pre>
+
+      <details>
+        <summary>展开查看另外 8 种语言（Go / Java / C / C++ / Python / HTML / CSS / Markdown）</summary>
+        <pre><code class="language-go">package main
+
+import "fmt"
+
+func main() {
+    fmt.Println("tiemo")
+}</code></pre>
+        <pre><code class="language-java">public final class Preview {
+    public static void main(String[] args) {
+        System.out.println("tiemo");
+    }
+}</code></pre>
+        <pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main(void) {
+    puts("tiemo");
+    return 0;
+}</code></pre>
+        <pre><code class="language-cpp">#include &lt;iostream&gt;
+
+int main() {
+    std::cout &lt;&lt; "tiemo\n";
+    return 0;
+}</code></pre>
+        <pre><code class="language-python">def highlight(source: str) -&gt; str:
+    return source.strip()</code></pre>
+        <pre><code class="language-html">&lt;section class="preview"&gt;
+  &lt;p&gt;Hi&lt;/p&gt;
+&lt;/section&gt;</code></pre>
+        <pre><code class="language-css">.preview {
+  max-width: 48rem;
+  color: var(--fg);
+}</code></pre>
+        <pre><code class="language-markdown"># 标题
+
+- 列表项</code></pre>
+      </details>
+
+      <h2 id="demo-mermaid">Mermaid 图表</h2>
+      <p>下面的 <code>language-mermaid</code> 围栏块应被替换为内联 SVG：</p>
+      <pre><code class="language-mermaid">graph TD
+    A[Markdown] --&gt; B[Sanitize]
+    B --&gt; C{Preview}
+    C --&gt;|math| D[KaTeX]
+    C --&gt;|diagram| E[Mermaid]
+    C --&gt;|plain| F[HTML]</code></pre>
+
+      <h2 id="demo-fallback">错误回退</h2>
+      <p>KaTeX 解析错误：$\notacommand$</p>
+      <p>定界符解析失败（括号不配对）：$\frac{1}{$</p>
+      <p>下面的 Mermaid 源码块无法解析，应保留源码并显示错误提示：</p>
+      <pre><code class="language-mermaid">not a mermaid diagram</code></pre>
+
+      <h2 id="demo-image">远程图片</h2>
+      <figure>
+        <img src="https://picsum.photos/seed/tiemo-preview/960/320" alt="远程图片占位（离线时显示替代文本）">
+        <figcaption>远程图片占位：只有图片请求可以访问网络，其余连接由 CSP 禁止。</figcaption>
+      </figure>
+    </template>
+  </body>
+</html>

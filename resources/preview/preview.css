@@ -1,0 +1,899 @@
+/* 铁墨 (Tiemo) preview typography and themes.
+ *
+ * Theme selection is driven only by <html data-theme="light|dark">. The layout
+ * and colors here are self-contained: only the local preview.css, KaTeX's CSS
+ * (loaded lazily by preview.js), and KaTeX's bundled fonts are used.
+ */
+
+:root {
+  color-scheme: light;
+
+  --bg: #ffffff;
+  --fg: #1d1d1f;
+  --fg-soft: #48484a;
+  --fg-muted: #6e6e73;
+
+  --border: #d2d2d7;
+  --border-subtle: #e8e8ed;
+  --surface: #f5f5f7;
+  --surface-2: #fbfbfd;
+
+  --accent: #0a66c2;
+  --accent-hover: #0753a1;
+  --accent-soft: rgba(10, 102, 194, 0.1);
+  --link-underline: rgba(10, 102, 194, 0.35);
+  --focus: #0a66c2;
+  --selection: rgba(0, 113, 227, 0.2);
+  --mark-bg: #fff3a3;
+  --mark-fg: #1d1d1f;
+
+  --quote-bg: #f8f9fb;
+  --quote-border: #c9ced6;
+
+  --code-bg: #f6f8fa;
+  --code-fg: #24292f;
+  --code-border: #d8dee4;
+  --inline-code-bg: #f3f4f6;
+  --inline-code-fg: #24292f;
+  --inline-code-border: #e1e4e8;
+
+  --table-head-bg: #f6f8fa;
+  --table-stripe: rgba(208, 215, 222, 0.18);
+
+  --danger: #b42318;
+  --danger-bg: #fff1f0;
+  --danger-border: #f2b8b5;
+
+  --hl-comment: #6e7781;
+  --hl-keyword: #cf222e;
+  --hl-string: #0a3069;
+  --hl-number: #0550ae;
+  --hl-title: #8250df;
+  --hl-builtin: #953800;
+  --hl-meta: #57606a;
+  --hl-tag: #116329;
+  --hl-punctuation: #57606a;
+  --hl-variable: #953800;
+  --hl-addition: #116329;
+  --hl-addition-bg: #dafbe1;
+  --hl-deletion: #82071e;
+  --hl-deletion-bg: #ffebe9;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue",
+    "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", sans-serif;
+  --font-mono: "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+  --content-width: 48rem;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #161618;
+  --fg: #f2f2f4;
+  --fg-soft: #c7c7cc;
+  --fg-muted: #a1a1a6;
+
+  --border: #3a3a3c;
+  --border-subtle: #2c2c2e;
+  --surface: #1f1f22;
+  --surface-2: #252528;
+
+  --accent: #6cb6ff;
+  --accent-hover: #9bcfff;
+  --accent-soft: rgba(108, 182, 255, 0.14);
+  --link-underline: rgba(108, 182, 255, 0.45);
+  --focus: #6cb6ff;
+  --selection: rgba(108, 182, 255, 0.3);
+  --mark-bg: rgba(255, 214, 10, 0.26);
+  --mark-fg: #f5f5f7;
+
+  --quote-bg: #1b1d21;
+  --quote-border: #48484a;
+
+  --code-bg: #0f1115;
+  --code-fg: #e6edf3;
+  --code-border: #30363d;
+  --inline-code-bg: #292a2d;
+  --inline-code-fg: #f5f5f7;
+  --inline-code-border: #3a3a3c;
+
+  --table-head-bg: #232326;
+  --table-stripe: rgba(255, 255, 255, 0.03);
+
+  --danger: #ff8b85;
+  --danger-bg: #351a1a;
+  --danger-border: #6e2b2b;
+
+  --hl-comment: #8b949e;
+  --hl-keyword: #ff7b72;
+  --hl-string: #a5d6ff;
+  --hl-number: #79c0ff;
+  --hl-title: #d2a8ff;
+  --hl-builtin: #ffa657;
+  --hl-meta: #8b949e;
+  --hl-tag: #7ee787;
+  --hl-punctuation: #8b949e;
+  --hl-variable: #ffa657;
+  --hl-addition: #aff5b4;
+  --hl-addition-bg: rgba(46, 160, 67, 0.18);
+  --hl-deletion: #ffdcd7;
+  --hl-deletion-bg: rgba(248, 81, 73, 0.18);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--selection);
+}
+
+.tiemo-content {
+  width: 100%;
+  max-width: var(--content-width);
+  min-width: 0;
+  margin: 0 auto;
+  padding: clamp(24px, 4vw, 44px) clamp(20px, 4vw, 40px) 80px;
+  font-size: var(--preview-font-size, 16px);
+  line-height: 1.7;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.tiemo-content > :first-child {
+  margin-top: 0;
+}
+
+.tiemo-content > :last-child {
+  margin-bottom: 0;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Typography and long-form content                                           */
+/* -------------------------------------------------------------------------- */
+
+.tiemo-content h1,
+.tiemo-content h2,
+.tiemo-content h3,
+.tiemo-content h4,
+.tiemo-content h5,
+.tiemo-content h6 {
+  margin: 1.6em 0 0.6em;
+  color: var(--fg);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  scroll-margin-top: 1rem;
+}
+
+.tiemo-content h1 {
+  font-size: clamp(1.85rem, 4vw, 2.2rem);
+  letter-spacing: -0.025em;
+}
+
+.tiemo-content h2 {
+  margin-top: 1.8em;
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: clamp(1.35rem, 2.6vw, 1.55rem);
+}
+
+.tiemo-content h3 {
+  margin-top: 1.5em;
+  font-size: 1.25rem;
+}
+
+.tiemo-content h4 {
+  margin-top: 1.3em;
+  font-size: 1.06rem;
+}
+
+.tiemo-content h5 {
+  margin-top: 1.1em;
+  font-size: 0.95rem;
+}
+
+.tiemo-content h6 {
+  margin-top: 1.1em;
+  color: var(--fg-muted);
+  font-size: 0.85rem;
+  letter-spacing: 0.01em;
+}
+
+.tiemo-content p {
+  margin: 0 0 1em;
+}
+
+.tiemo-content strong,
+.tiemo-content b {
+  font-weight: 650;
+}
+
+.tiemo-content small {
+  font-size: 0.875em;
+  color: var(--fg-muted);
+}
+
+.tiemo-content abbr[title] {
+  text-decoration: underline dotted;
+  text-underline-offset: 0.15em;
+  cursor: help;
+}
+
+.tiemo-content a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: var(--link-underline);
+  text-decoration-thickness: 0.07em;
+  text-underline-offset: 0.16em;
+  transition: color 120ms ease, text-decoration-color 120ms ease;
+}
+
+.tiemo-content a:hover {
+  color: var(--accent-hover);
+  text-decoration-color: currentColor;
+}
+
+.tiemo-content a:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.tiemo-content mark {
+  padding: 0.08em 0.2em;
+  border-radius: 3px;
+  background: var(--mark-bg);
+  color: var(--mark-fg);
+}
+
+.tiemo-content sup,
+.tiemo-content sub {
+  line-height: 0;
+  font-size: 0.75em;
+}
+
+.tiemo-content ul,
+.tiemo-content ol {
+  margin: 0.6em 0 1em;
+  padding-left: 1.55em;
+}
+
+.tiemo-content li {
+  margin: 0.28em 0;
+}
+
+.tiemo-content li > ul,
+.tiemo-content li > ol {
+  margin: 0.25em 0 0.35em;
+}
+
+.tiemo-content li > p {
+  margin: 0.35em 0;
+}
+
+.tiemo-content dl {
+  margin: 0.8em 0 1em;
+}
+
+.tiemo-content dt {
+  font-weight: 600;
+}
+
+.tiemo-content dd {
+  margin: 0.2em 0 0.7em 1.5em;
+}
+
+/* GFM task lists (class names emitted by common Markdown renderers). */
+.tiemo-content ul.contains-task-list {
+  padding-left: 0.2em;
+  list-style: none;
+}
+
+.tiemo-content li.task-list-item {
+  position: relative;
+  padding-left: 1.75em;
+  list-style: none;
+}
+
+.tiemo-content li.task-list-item > input[type="checkbox"] {
+  position: absolute;
+  top: 0.4em;
+  left: 0;
+  width: 1em;
+  height: 1em;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.tiemo-content li.task-list-item > input[type="checkbox"]:disabled {
+  opacity: 0.82;
+}
+
+.tiemo-content li:not(.task-list-item) > input[type="checkbox"]:first-child {
+  margin: 0 0.5em 0 -1.4em;
+  vertical-align: middle;
+  accent-color: var(--accent);
+}
+
+.tiemo-content details {
+  margin: 1em 0;
+  padding: 0.65em 0.85em;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: var(--surface-2);
+}
+
+.tiemo-content summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.tiemo-content details[open] > summary {
+  margin-bottom: 0.5em;
+}
+
+.tiemo-content hr {
+  height: 1px;
+  margin: 2em 0;
+  border: 0;
+  background: var(--border-subtle);
+}
+
+.tiemo-content blockquote {
+  margin: 1.25em 0;
+  padding: 0.35em 0 0.35em 1em;
+  border-left: 4px solid var(--quote-border);
+  border-radius: 0 6px 6px 0;
+  background: var(--quote-bg);
+  color: var(--fg-soft);
+}
+
+.tiemo-content blockquote > :first-child {
+  margin-top: 0;
+}
+
+.tiemo-content blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+.tiemo-content blockquote blockquote {
+  margin: 0.8em 0;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Inline code and fenced code                                                */
+/* -------------------------------------------------------------------------- */
+
+.tiemo-content code,
+.tiemo-content kbd,
+.tiemo-content samp,
+.tiemo-content pre {
+  font-family: var(--font-mono);
+}
+
+.tiemo-content code,
+.tiemo-content kbd {
+  font-variant-ligatures: none;
+}
+
+.tiemo-content :not(pre) > code {
+  padding: 0.14em 0.38em;
+  border: 1px solid var(--inline-code-border);
+  border-radius: 5px;
+  background: var(--inline-code-bg);
+  color: var(--inline-code-fg);
+  font-size: 0.86em;
+  line-height: 1.4;
+  white-space: break-spaces;
+  overflow-wrap: anywhere;
+}
+
+.tiemo-content kbd {
+  display: inline-block;
+  padding: 0.12em 0.45em;
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  background: var(--surface);
+  color: var(--fg);
+  font-size: 0.82em;
+  line-height: 1.4;
+}
+
+.tiemo-content pre {
+  max-width: 100%;
+  margin: 1.15em 0;
+  padding: 1em 1.15em;
+  overflow-x: auto;
+  border: 1px solid var(--code-border);
+  border-radius: 10px;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  font-size: 0.86rem;
+  line-height: 1.55;
+  tab-size: 4;
+  -moz-tab-size: 4;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.tiemo-content pre code {
+  display: block;
+  min-width: max-content;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  white-space: pre;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.tiemo-content pre code.hljs {
+  padding: 0;
+  background: transparent;
+}
+
+/* Highlight.js token colors. Both themes are defined through CSS variables so
+   the same markup can switch instantly when <html data-theme> changes. */
+.tiemo-content .hljs {
+  color: var(--code-fg);
+  background: transparent;
+}
+
+.tiemo-content .hljs-comment,
+.tiemo-content .hljs-quote,
+.tiemo-content .hljs-code {
+  color: var(--hl-comment);
+  font-style: italic;
+}
+
+.tiemo-content .hljs-keyword,
+.tiemo-content .hljs-selector-tag,
+.tiemo-content .hljs-literal,
+.tiemo-content .hljs-doctag,
+.tiemo-content .hljs-type,
+.tiemo-content .hljs-meta .hljs-keyword,
+.tiemo-content .hljs-meta-keyword {
+  color: var(--hl-keyword);
+}
+
+.tiemo-content .hljs-title,
+.tiemo-content .hljs-title.function_,
+.tiemo-content .hljs-title.class_,
+.tiemo-content .hljs-title.class_.inherited__,
+.tiemo-content .hljs-function,
+.tiemo-content .hljs-section {
+  color: var(--hl-title);
+  font-weight: 600;
+}
+
+.tiemo-content .hljs-string,
+.tiemo-content .hljs-regexp,
+.tiemo-content .hljs-char.escape_,
+.tiemo-content .hljs-template-tag,
+.tiemo-content .hljs-template-variable,
+.tiemo-content .hljs-meta .hljs-string {
+  color: var(--hl-string);
+}
+
+.tiemo-content .hljs-number,
+.tiemo-content .hljs-symbol,
+.tiemo-content .hljs-bullet,
+.tiemo-content .hljs-attr,
+.tiemo-content .hljs-attribute,
+.tiemo-content .hljs-variable,
+.tiemo-content .hljs-variable.constant_,
+.tiemo-content .hljs-variable.language_,
+.tiemo-content .hljs-property,
+.tiemo-content .hljs-params,
+.tiemo-content .hljs-subst,
+.tiemo-content .hljs-link,
+.tiemo-content .hljs-selector-attr,
+.tiemo-content .hljs-selector-class,
+.tiemo-content .hljs-selector-id,
+.tiemo-content .hljs-selector-pseudo {
+  color: var(--hl-number);
+}
+
+.tiemo-content .hljs-built_in {
+  color: var(--hl-builtin);
+}
+
+.tiemo-content .hljs-name {
+  color: var(--hl-tag);
+}
+
+.tiemo-content .hljs-tag {
+  color: var(--hl-punctuation);
+}
+
+.tiemo-content .hljs-meta {
+  color: var(--hl-meta);
+}
+
+.tiemo-content .hljs-punctuation,
+.tiemo-content .hljs-operator {
+  color: var(--hl-punctuation);
+}
+
+.tiemo-content .hljs-addition {
+  color: var(--hl-addition);
+  background: var(--hl-addition-bg);
+}
+
+.tiemo-content .hljs-deletion {
+  color: var(--hl-deletion);
+  background: var(--hl-deletion-bg);
+}
+
+.tiemo-content .hljs-link {
+  text-decoration: underline;
+  text-underline-offset: 0.12em;
+}
+
+.tiemo-content .hljs-emphasis {
+  font-style: italic;
+}
+
+.tiemo-content .hljs-strong {
+  font-weight: 650;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Tables, images, figures                                                    */
+/* -------------------------------------------------------------------------- */
+
+.tiemo-content table {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin: 1.15em 0;
+  overflow-x: auto;
+  border-collapse: collapse;
+  border-spacing: 0;
+  font-size: 0.94em;
+}
+
+.tiemo-content th,
+.tiemo-content td {
+  padding: 0.58em 0.8em;
+  border: 1px solid var(--border);
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.tiemo-content th:not([align]),
+.tiemo-content td:not([align]) {
+  text-align: left;
+}
+
+.tiemo-content thead th {
+  background: var(--table-head-bg);
+  font-weight: 600;
+}
+
+.tiemo-content tbody tr:nth-child(even) {
+  background: var(--table-stripe);
+}
+
+.tiemo-content img,
+.tiemo-content video {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.tiemo-content p > img:only-child {
+  display: block;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.tiemo-content figure {
+  margin: 1.5em 0;
+}
+
+.tiemo-content figcaption {
+  margin-top: 0.5em;
+  color: var(--fg-muted);
+  font-size: 0.86em;
+  text-align: center;
+}
+
+/* -------------------------------------------------------------------------- */
+/* KaTeX                                                                      */
+/* -------------------------------------------------------------------------- */
+
+.tiemo-content .katex {
+  font-size: 1.08em;
+}
+
+.tiemo-content .katex-display {
+  max-width: 100%;
+  margin: 1.15em 0;
+  padding: 0.1em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.tiemo-content .katex-display > .katex {
+  white-space: nowrap;
+}
+
+.tiemo-content .katex-error {
+  color: var(--danger) !important;
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.tiemo-content .tiemo-math-error {
+  display: inline-block;
+  max-width: 100%;
+  margin-left: 0.45em;
+  padding: 0.08em 0.45em;
+  border: 1px solid var(--danger-border);
+  border-radius: 5px;
+  background: var(--danger-bg);
+  color: var(--danger);
+  font-family: var(--font-sans);
+  font-size: 0.76em;
+  font-weight: 500;
+  line-height: 1.45;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  vertical-align: middle;
+}
+
+.tiemo-content .katex-display .tiemo-math-error {
+  margin-top: 0.35em;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Mermaid                                                                    */
+/* -------------------------------------------------------------------------- */
+
+.tiemo-content .tiemo-mermaid {
+  max-width: 100%;
+  margin: 1.35em 0;
+  overflow-x: auto;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.tiemo-content .tiemo-mermaid svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.tiemo-content pre.tiemo-mermaid-pending {
+  opacity: 0.58;
+}
+
+.tiemo-content pre.tiemo-mermaid-error {
+  border-color: var(--danger-border);
+}
+
+.tiemo-content .tiemo-diagram-error {
+  margin: 0.45em 0 1.25em;
+  padding: 0.55em 0.75em;
+  border: 1px solid var(--danger-border);
+  border-radius: 7px;
+  background: var(--danger-bg);
+  color: var(--danger);
+  font-size: 0.86em;
+  line-height: 1.5;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Print                                                                      */
+/* -------------------------------------------------------------------------- */
+
+@page {
+  margin: 14mm 16mm;
+}
+
+@media print {
+  /* Always print the light palette, even when the app is in dark mode. */
+  :root,
+  html[data-theme="dark"] {
+    color-scheme: light;
+
+    --bg: #ffffff;
+    --fg: #000000;
+    --fg-soft: #333333;
+    --fg-muted: #555555;
+
+    --border: #b8b8b8;
+    --border-subtle: #d8d8d8;
+    --surface: #f5f5f5;
+    --surface-2: #ffffff;
+
+    --accent: #000000;
+    --accent-hover: #000000;
+    --accent-soft: transparent;
+    --link-underline: #666666;
+    --focus: #000000;
+    --selection: transparent;
+    --mark-bg: #f2e6a0;
+    --mark-fg: #000000;
+
+    --quote-bg: transparent;
+    --quote-border: #999999;
+
+    --code-bg: #f6f8fa;
+    --code-fg: #24292f;
+    --code-border: #d0d7de;
+    --inline-code-bg: #f3f4f6;
+    --inline-code-fg: #24292f;
+    --inline-code-border: #d8dee4;
+
+    --table-head-bg: #f2f2f2;
+    --table-stripe: transparent;
+
+    --danger: #990000;
+    --danger-bg: #fff6f5;
+    --danger-border: #d9a3a0;
+
+    --hl-comment: #6e7781;
+    --hl-keyword: #cf222e;
+    --hl-string: #0a3069;
+    --hl-number: #0550ae;
+    --hl-title: #8250df;
+    --hl-builtin: #953800;
+    --hl-meta: #57606a;
+    --hl-tag: #116329;
+    --hl-punctuation: #57606a;
+    --hl-variable: #953800;
+    --hl-addition: #116329;
+    --hl-addition-bg: #dafbe1;
+    --hl-deletion: #82071e;
+    --hl-deletion-bg: #ffebe9;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  body {
+    font-size: 11pt;
+    line-height: 1.55;
+  }
+
+  .tiemo-content {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    font-size: 11pt;
+  }
+
+  .tiemo-content a {
+    color: inherit;
+    text-decoration: underline;
+  }
+
+  .tiemo-content h1,
+  .tiemo-content h2,
+  .tiemo-content h3,
+  .tiemo-content h4,
+  .tiemo-content h5,
+  .tiemo-content h6 {
+    color: #000000;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .tiemo-content h2 {
+    border-bottom-color: #b8b8b8;
+  }
+
+  .tiemo-content pre {
+    overflow: visible;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .tiemo-content pre code {
+    min-width: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .tiemo-content blockquote,
+  .tiemo-content figure,
+  .tiemo-content img,
+  .tiemo-content tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .tiemo-content table {
+    display: table;
+    width: 100%;
+    overflow: visible;
+  }
+
+  .tiemo-content thead {
+    display: table-header-group;
+  }
+
+  .tiemo-content .katex-display,
+  .tiemo-content .tiemo-mermaid {
+    overflow: visible;
+  }
+
+  .tiemo-content .tiemo-mermaid svg {
+    max-width: 100% !important;
+  }
+
+  .tiemo-content pre.tiemo-mermaid-pending {
+    opacity: 1;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Narrow windows                                                             */
+/* -------------------------------------------------------------------------- */
+
+@media (max-width: 600px) {
+  .tiemo-content {
+    padding: 22px 18px 56px;
+  }
+
+  .tiemo-content h1 {
+    font-size: 1.7rem;
+  }
+
+  .tiemo-content h2 {
+    font-size: 1.3rem;
+  }
+
+  .tiemo-content pre {
+    padding: 0.85em 0.9em;
+    font-size: 0.82rem;
+  }
+
+  .tiemo-content table {
+    font-size: 0.88em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tiemo-content a {
+    transition: none;
+  }
+}
