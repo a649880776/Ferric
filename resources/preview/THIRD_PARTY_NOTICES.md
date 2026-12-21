@@ -1,5 +1,12 @@
 # Third-party notices
 
+The original source code and documentation of 铁墨 are licensed under the
+MIT + NO CLAUDE License (MITNC-1.0) (see the `LICENSE` file in the project
+root and in this app bundle; the license text is from
+<https://github.com/the-shop/mitnc>). The third-party components listed below remain under their
+own licenses; the project license does not limit rights granted under those
+licenses.
+
 The Tiemo (铁墨) preview contains the following unmodified third-party browser
 assets. All of them are vendored under `resources/preview/vendor/`; nothing is
 fetched from a CDN at runtime. Source maps are not shipped.

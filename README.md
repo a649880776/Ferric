@@ -1,5 +1,7 @@
 # 铁墨（Ferric）
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
+
 一个面向本机的 macOS Markdown 编辑与预览工具。原生 AppKit 编辑，系统 WKWebView 预览，核心使用 Rust。
 
 需求基线见 [docs/PRD.md](docs/PRD.md)。
@@ -47,7 +49,7 @@
 
 ## 性能概览（release，本机实测）
 
-- 应用包 **7,064 KiB**（预算 ≤ 20 MB），DMG **3.5 MB**（预算 ≤ 10 MB）。
+- 应用包 **7,072 KiB**（预算 ≤ 20 MB），DMG **3.5 MB**（预算 ≤ 10 MB）。
 - 空状态冷启动：5 次 **614–745 ms**，平均 654 ms（预算 ≤ 1.0 s）。
 - 1 MB 文档从打开到可编辑：**265 ms**（预算 ≤ 0.5 s）。
 - 预热后的预览刷新（代理测量，Mermaid 已缓存）：100 KB 约 **116 ms**，1 MB 约 **432–641 ms**（预算 ≤ 300 / 800 ms；另加 120 ms 输入防抖）。
@@ -125,4 +127,5 @@ open -a dist/铁墨.app path/to/file.md
 
 - 单元测试：`cargo test --lib`，15 项通过（含 BOM/换行往返、原子写入失败保留原文件、GFM、XSS/URL 净化、图片处理、设置与恢复草稿）。
 - 应用级与预览前端验证记录见 `docs/TEST_REPORT.md`。
-- 项目代码采用 MIT 许可证；预览第三方组件（KaTeX 0.19.1、Mermaid 11.12.0、highlight.js 11.13.0）的许可证和来源见 `resources/preview/THIRD_PARTY_NOTICES.md`，随应用一起分发。
+- 项目源码与文档采用 **MIT + NO CLAUDE License (MITNC-1.0)**（[LICENSE](LICENSE)，协议地址 <https://github.com/the-shop/mitnc>）。它在 MIT 风格许可的基础上，排除 Anthropic, PBC 及其关联方、代表其行事的人员和由其拥有或控制的爬虫/训练/评估/模型/产品/服务（包括 Claude、Claude Code 等），并保留针对这些主体的文本与数据挖掘权利；其他主体仍可按宽松条款使用。由于包含针对特定主体的限制，它是 source-available 许可证，不是 OSI 认可的开源许可证。
+- 预览第三方组件（KaTeX 0.19.1、Mermaid 11.12.0、highlight.js 11.13.0）仍按各自许可证分发，项目许可证不限制这些第三方许可证授予任何人的权利；许可证和来源见 `resources/preview/THIRD_PARTY_NOTICES.md`。

@@ -7,8 +7,8 @@
 
 | 项目 | 结果 | 预算 | 结论 |
 | --- | --- | --- | --- |
-| `dist/铁墨.app` | 7,064 KiB（`du -sh` 显示 6.9M） | ≤ 20 MB | 通过 |
-| `dist/铁墨-0.1.0.dmg` | 3,681,430 字节（3.5M；UDZO，CRC32，`hdiutil verify` 通过；SHA-256 `16e3ca09b80c9f22bd982e52d6539874cce83ad641ceb5013282383be4a56670`） | ≤ 10 MB | 通过 |
+| `dist/铁墨.app` | 7,072 KiB（`du -sh` 显示 6.9M） | ≤ 20 MB | 通过 |
+| `dist/铁墨-0.1.0.dmg` | 3,686,372 字节（3.5M；UDZO，CRC32，`hdiutil verify` 通过；SHA-256 `ebae256aff35ab8c008997216cf4fedb5a467892bfee67139730ac5d0cd003b6`） | ≤ 10 MB | 通过 |
 | 可执行文件 | 2.1 MiB，x86_64 thin Mach-O | — | 仅本机 Intel |
 | 签名 | ad-hoc（`codesign --verify --deep --strict` 通过），TeamIdentifier 未设置 | ad-hoc、未公证 | 按要求 |
 

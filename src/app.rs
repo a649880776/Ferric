@@ -2690,7 +2690,7 @@ impl AppDelegate {
         alert(
             self.mtm(),
             "铁墨 0.1.0（构建 1）",
-            "本地优先的 Markdown 编辑与预览工具。\n\n原生 AppKit 编辑 · 系统 WKWebView 预览 · Rust 核心\n\nMIT 许可证 · 免费用于本机个人场景。",
+            "本地优先的 Markdown 编辑与预览工具。\n\n原生 AppKit 编辑 · 系统 WKWebView 预览 · Rust 核心\n\nMITNC-1.0（MIT + NO CLAUDE，禁止 Anthropic 使用） · 免费使用。",
         );
     }
 

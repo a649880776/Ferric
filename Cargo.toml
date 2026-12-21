@@ -3,7 +3,7 @@ name = "tiemo"
 version = "0.1.0"
 edition = "2024"
 description = "铁墨 — 本地优先的 macOS Markdown 编辑与预览工具"
-license = "MIT"
+license-file = "LICENSE"
 
 [lib]
 name = "tiemo"

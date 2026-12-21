@@ -51,6 +51,9 @@ rsync -a --delete --exclude 'dev/' resources/preview/ "$APP/Contents/Resources/p
 if [ -f packaging/AppIcon.icns ]; then
   cp packaging/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
 fi
+if [ -f LICENSE ]; then
+  cp LICENSE "$APP/Contents/Resources/LICENSE"
+fi
 
 # Document metadata is UTF-8; normalize and validate the plist.
 plutil -lint "$APP/Contents/Info.plist" >/dev/null
